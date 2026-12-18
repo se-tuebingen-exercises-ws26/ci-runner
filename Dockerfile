@@ -71,6 +71,7 @@ COPY abs /tmp/warmup_abs
 RUN mkdir -p /opt/sbt-home \
  && cd /tmp/warmup_abs \
  && sbt -batch Test/compile \
+ && sbt -batch scalafmtAll \
  && cd / && rm -rf /tmp/warmup_abs \
  # Any uid must be able to take lock files and add to the caches
  && chmod -R a+rwX /opt/sbt-home \
