@@ -40,6 +40,7 @@ COPY warmup /tmp/warmup
 RUN mkdir -p /opt/sbt-home \
  && cd /tmp/warmup \
  && sbt -batch Test/compile \
+ && sbt -batch scalafmtAll \
  && cd / && rm -rf /tmp/warmup \
  # Any uid must be able to take lock files and add to the caches
  && chmod -R a+rwX /opt/sbt-home \
@@ -51,6 +52,7 @@ COPY warmup_old /tmp/warmup_old
 RUN mkdir -p /opt/sbt-home \
  && cd /tmp/warmup_old \
  && sbt -batch Test/compile \
+ && sbt -batch scalafmtAll \
  && cd / && rm -rf /tmp/warmup_old \
  # Any uid must be able to take lock files and add to the caches
  && chmod -R a+rwX /opt/sbt-home \
