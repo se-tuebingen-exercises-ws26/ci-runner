@@ -53,6 +53,7 @@ RUN mkdir -p /opt/sbt-home \
  && cd /tmp/warmup_old \
  && sbt -batch Test/compile \
  && sbt -batch scalafmtAll \
+  && sbt -batch scalafmtCheck \
  && cd / && rm -rf /tmp/warmup_old \
  # Any uid must be able to take lock files and add to the caches
  && chmod -R a+rwX /opt/sbt-home \
@@ -74,6 +75,7 @@ RUN mkdir -p /opt/sbt-home \
  && cd /tmp/warmup_abs \
  && sbt -batch Test/compile \
  && sbt -batch scalafmtAll \
+  && sbt -batch scalafmtCheck \
  && cd / && rm -rf /tmp/warmup_abs \
  # Any uid must be able to take lock files and add to the caches
  && chmod -R a+rwX /opt/sbt-home \
