@@ -66,5 +66,15 @@ RUN mkdir -p /opt/sbt-home \
  && chmod -R a+rwX /opt/sbt-home \
  && mkdir -p /workspace && chmod a+rwx /workspace
 
+# Pre-warm stainless
+COPY abs /tmp/warmup_abs
+RUN mkdir -p /opt/sbt-home \
+ && cd /tmp/warmup_abs \
+ && sbt -batch Test/compile \
+ && cd / && rm -rf /tmp/warmup_abs \
+ # Any uid must be able to take lock files and add to the caches
+ && chmod -R a+rwX /opt/sbt-home \
+ && mkdir -p /workspace && chmod a+rwx /workspace
+
 WORKDIR /workspace
 CMD ["sbt"]
